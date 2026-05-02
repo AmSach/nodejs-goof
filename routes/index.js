@@ -202,6 +202,8 @@ exports.create = function (req, res, next) {
 
 exports.destroy = function (req, res, next) {
   Todo.findById(req.params.id, function (err, todo) {
+    if (err) return next(err);
+    if (!todo) return res.status(404).send('Todo not found');
 
     try {
       todo.remove(function (err, todo) {
@@ -209,6 +211,7 @@ exports.destroy = function (req, res, next) {
         res.redirect('/');
       });
     } catch (e) {
+      return next(e);
     }
   });
 };
